@@ -18,7 +18,7 @@ export const profile = {
 /** Every URL below comes from the links embedded in the resume PDF. */
 export const links = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/karthikeyan582002' },
-  { label: 'GitHub', href: 'https://github.com/karthikeyanm-dev' },
+  { label: 'GitHub', href: 'https://github.com/karthi582002' },
   { label: 'Portfolio', href: 'https://karthikeyan.selfmade.technology/' },
   { label: 'GeeksforGeeks', href: 'https://www.geeksforgeeks.org/user/karthi5f2d2/' },
 ]
