@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+@import './base.css' layer(components);
+@import './sections.css' layer(components);
+
+@theme {
+  --font-sans: 'Manrope Variable', 'Avenir Next', 'Segoe UI', sans-serif;
+  --color-page: #ffffff;
+  --color-ivory: #fafbfd;
+  --color-cool: #f5f8fc;
+  --color-ink: #182230;
+  --color-slate: #475569;
+  --color-soft: #64748b;
+  --color-rule: #d5deea;
+  --color-knob: #b0bfd2;
+  --color-faint: #a9bdd8;
+  --color-practice: #2a5fc4;
+  --color-learning: #6552d9;
+  --color-grey: #8491a3;
+  --color-blue: #3b82f6;
+  --color-link: #2563eb;
+  --color-cyan: #55c7e8;
+  --color-lavender: #a99bff;
+  --color-sky: #dceeff;
+  --color-silver: #e7ecf3;
+}

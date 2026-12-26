@@ -1,0 +1,139 @@
+:root {
+  color-scheme: light;
+  --bronze: #fbf4ee;
+  --silver: #f1f4f8;
+  --gold: #fdf7e8;
+  --gutter: clamp(20px, 5.4vw, 88px);
+  --space: clamp(104px, 13vw, 200px);
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-page: #101826;
+  --color-ivory: #121c2c;
+  --color-cool: #152032;
+  --color-ink: #eef3fb;
+  --color-slate: #b3c0d3;
+  --color-soft: #93a3ba;
+  --color-link: #7fb2ff;
+  --color-blue: #5b9bff;
+  --color-sky: #223553;
+  --color-silver: #26344b;
+  --color-rule: #2f3f59;
+  --color-knob: #61748f;
+  --color-faint: #4b607f;
+  --color-practice: #8db8ff;
+  --color-learning: #b9adff;
+  --bronze: #2c241f;
+  --silver: #1f2a3b;
+  --gold: #2d281b;
+}
+[data-festive] { --color-blue: #c93a46; --color-link: #b52a37; --color-cyan: #2f9468; --color-lavender: #d9a336; --color-sky: #fbe6e7; }
+[data-festive][data-theme='dark'] { --color-blue: #e8626d; --color-link: #ff9ba2; --color-cyan: #4dba8a; --color-sky: #45242c; }
+html { background: var(--color-page); }
+body { color: var(--color-slate); background: var(--color-page); font: 450 1.0625rem/1.65 var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+section { position: relative; }
+.wrap { width: 100%; max-width: 1520px; margin-inline: auto; padding-inline: var(--gutter); }
+h1, h2, h3, h4, .title { color: var(--color-ink); }
+.title { font-size: clamp(2.1rem, 4.3vw, 4rem); font-weight: 480; line-height: 1.1; letter-spacing: -0.042em; }
+.title .line, .hero-headline .line { display: block; overflow: hidden; }
+.title .line > span, .hero-headline .line > span { display: block; padding-bottom: 0.13em; margin-bottom: -0.03em; }
+h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.022em; }
+p { text-wrap: pretty; }
+.lede { font-size: 1.3125rem; line-height: 1.5; letter-spacing: -0.012em; color: var(--color-ink); }
+button { cursor: pointer; color: inherit; font: inherit; }
+:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 4px; border-radius: 4px; }
+::selection { background: var(--color-sky); }
+.skip { position: fixed; z-index: 60; top: 12px; left: 12px; padding: 12px 18px; background: var(--color-ink); color: var(--color-page); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+.link { color: var(--color-ink); font-weight: 600; padding-block: 8px; background: linear-gradient(var(--color-blue), var(--color-blue)) 0 calc(100% - 5px) / 100% 1.5px no-repeat; transition: background-size 0.4s var(--ease), color 0.2s; }
+.link:hover { color: var(--color-link); background-size: 30% 1.5px; }
+
+/* Buttons */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding-inline: 30px; border-radius: 999px; font-weight: 650; font-size: 0.9375rem; letter-spacing: 0.045em; text-transform: uppercase; white-space: nowrap; overflow: hidden; isolation: isolate; transition: color 0.3s, box-shadow 0.35s, transform 0.35s var(--ease); }
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(100deg, var(--color-blue), var(--color-cyan) 60%, var(--color-lavender)); opacity: 0; transition: opacity 0.35s; }
+.btn-solid { background: var(--color-ink); color: var(--color-page); }
+.btn-solid:hover { box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--color-blue) 55%, transparent); transform: translateY(-2px); }
+.btn-solid:hover::before { opacity: 1; }
+.btn-solid:hover { color: #fff; text-shadow: 0 1px 6px #1e3a8a66; }
+.btn-line { color: var(--color-ink); box-shadow: inset 0 0 0 1.5px var(--color-rule); }
+.btn-line:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--color-blue), 0 12px 26px -14px color-mix(in srgb, var(--color-blue) 50%, transparent); transform: translateY(-2px); }
+.btn-line:disabled { opacity: 0.45; cursor: default; }
+.btn-small { min-height: 44px; padding-inline: 22px; font-size: 0.875rem; color: var(--color-ink); box-shadow: inset 0 0 0 1.5px var(--color-rule); background: var(--color-page); }
+.btn-small:hover { box-shadow: inset 0 0 0 1.5px var(--color-blue); }
+.btn-text { padding-inline: 14px; color: var(--color-link); }
+.btn:active { transform: none; }
+
+/* Navigation */
+.nav { position: fixed; inset: 0 0 auto; z-index: 40; transition: background 0.35s, box-shadow 0.35s; }
+.nav.is-solid { background: var(--color-page); box-shadow: 0 1px 0 var(--color-silver); }
+.nav-row { display: flex; align-items: center; gap: clamp(10px, 1.6vw, 26px); height: 80px; }
+.nav-brand { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-right: auto; color: var(--color-ink); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.02em; white-space: nowrap; }
+.nav-links { display: none; gap: clamp(18px, 1.9vw, 32px); }
+.nav-links a { position: relative; padding-block: 12px; font-size: 0.9688rem; font-weight: 550; white-space: nowrap; transition: color 0.2s; }
+.nav-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; border-radius: 2px; background: var(--color-blue); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); }
+.nav-links a:hover, .nav-links a[aria-current] { color: var(--color-ink); }
+.nav-links a[aria-current]::after { transform: none; }
+.nav-resume { display: none; }
+.nav-toggle { min-height: 48px; padding-inline: 12px; margin-right: -12px; font-weight: 650; color: var(--color-ink); }
+.menu:not([hidden]) { position: fixed; inset: 0; z-index: -1; display: grid; align-items: center; background: var(--color-page); overflow-y: auto; padding-block: 88px 32px; }
+.menu nav > a { display: block; padding-block: 8px; font-size: clamp(1.6rem, 7.4vw, 2.3rem); font-weight: 480; letter-spacing: -0.035em; line-height: 1.25; }
+.menu a[aria-current] { color: var(--color-ink); }
+@media (min-width: 1240px) { .nav-links { display: flex; } .nav-resume { display: block; } .nav-toggle, .menu:not([hidden]) { display: none; } }
+
+/* Colors change together when the theme flips, instead of trailing one another. */
+[data-switching] *, [data-switching] *::before, [data-switching] *::after { transition: none !important; }
+
+/* Without view transitions, the colors cross-fade instead. */
+[data-fading] body, [data-fading] body *:not(canvas) { transition: background-color 0.5s, color 0.5s, border-color 0.5s, box-shadow 0.5s !important; }
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 0; }
+::view-transition-new(root) { z-index: 1; }
+::view-transition-group(santa) { z-index: 2; animation: none; }
+::view-transition-old(santa), ::view-transition-new(santa) { animation: none; mix-blend-mode: normal; }
+/* On the root element of the app, not body, so phones never widen the page for something still sliding in. */
+#root { overflow-x: clip; }
+.santa { position: fixed; inset: 0; z-index: 50; pointer-events: none; view-transition-name: santa; }
+
+/* Theme switches */
+.toggles { display: flex; gap: 2px; }
+.toggles button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; transition: background 0.25s, color 0.25s; }
+.toggles button:hover { background: var(--color-silver); color: var(--color-ink); }
+.toggles button[aria-label='Christmas theme'][aria-pressed='true'] { color: var(--color-blue); }
+.toggles button svg { transition: transform 0.6s var(--ease); }
+.toggles button:hover svg { transform: rotate(24deg); }
+.toggles button:active svg { transform: scale(0.8); }
+.toggles svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Christmas */
+.snowfall { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none; }
+.lights { position: absolute; left: 0; right: 0; top: 100%; height: 30px; pointer-events: none; }
+.lights svg { width: 100%; height: 24px; fill: none; stroke: var(--color-knob); stroke-width: 1.2; }
+.lights i { position: absolute; width: 8px; height: 12px; margin-left: -4px; border-radius: 45% 45% 50% 50%; background: currentColor; box-shadow: 0 0 9px 1px currentColor; animation: twinkle 3.8s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.42; } }
+@media (max-width: 899px) { .lights i:nth-of-type(2n) { display: none; } }
+
+/* 3D stages */
+.stage {
+  position: relative; width: 100%; aspect-ratio: var(--ratio);
+}
+.stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.6s 0.25s; }
+.stage > img.is-hidden { opacity: 0; }
+/* Soft edges, so shadows and ribbons fade out instead of being cut. Painted over the scene, which is far cheaper than a mask. */
+.stage::after { content: ''; position: absolute; inset: -1px; pointer-events: none; background: linear-gradient(90deg, var(--ground), transparent var(--fade, 7%), transparent calc(100% - var(--fade, 7%)), var(--ground)), linear-gradient(var(--ground), transparent 5%, transparent 95%, var(--ground)); }
+.stage { --ground: var(--color-page); }
+.data .stage, .catalyst .stage, .beyond .stage { --ground: var(--color-cool); }
+.backend .stage { --ground: var(--color-ivory); }
+.stage-live { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s; }
+.stage-live.is-ready { opacity: 1; }
+.is-clickable canvas { cursor: pointer; }
+.stage canvas { touch-action: pan-y !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (max-width: 385px) { .nav-row { gap: 6px; } .nav-brand { gap: 8px; font-size: 1rem; letter-spacing: -0.03em; } .toggles { gap: 0; } }
+@media (max-width: 340px) { .nav-brand { font-size: 0; gap: 0; } }
