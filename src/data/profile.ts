@@ -19,7 +19,7 @@ export const profile = {
 export const links = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/karthikeyan582002' },
   { label: 'GitHub', href: 'https://github.com/karthi582002' },
-  { label: 'Portfolio', href: 'https://karthikeyan.selfmade.technology/' },
+  { label: 'Portfolio', href: 'https://karthi.selfmade.technology/' },
   { label: 'GeeksforGeeks', href: 'https://www.geeksforgeeks.org/user/karthi5f2d2/' },
 ]
 
